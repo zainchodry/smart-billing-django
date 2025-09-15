@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+{% block content %}
+<style>
+  body {
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f8f9fa;
+    margin: 0;
+    padding: 20px;
+  }
+
+  h2 {
+    color: #333;
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  .actions-top {
+    text-align: center;
+    margin-bottom: 15px;
+  }
+
+  .actions-top a {
+    display: inline-block;
+    margin: 0 6px;
+    padding: 8px 14px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background 0.3s ease;
+  }
+
+  .add-btn {
+    background-color: #28a745;
+    color: white;
+  }
+
+  .add-btn:hover {
+    background-color: #218838;
+  }
+
+  .category-btn {
+    background-color: #17a2b8;
+    color: white;
+  }
+
+  .category-btn:hover {
+    background-color: #117a8b;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  th, td {
+    padding: 12px 15px;
+    text-align: left;
+  }
+
+  th {
+    background-color: #007bff;
+    color: white;
+    font-weight: 600;
+  }
+
+  tr:nth-child(even) {
+    background-color: #f2f2f2;
+  }
+
+  tr:hover {
+    background-color: #e9f5ff;
+  }
+
+  td a {
+    color: #007bff;
+    text-decoration: none;
+    font-weight: 500;
+    margin: 0 5px;
+  }
+
+  td a:hover {
+    text-decoration: underline;
+  }
+
+  .delete-link {
+    color: #dc3545;
+  }
+
+  .delete-link:hover {
+    text-decoration: underline;
+  }
+</style>
+
+<h2>Product List</h2>
+
+<div class="actions-top">
+  <a href="{% url 'products:product_create' %}" class="add-btn">➕ Add Product</a>
+  <a href="{% url 'products:category_list' %}" class="category-btn">📂 Manage Categories</a>
+</div>
+
+<table>
+  <tr>
+    <th>Name</th><th>SKU</th><th>Category</th><th>Price</th><th>Quantity</th><th>Actions</th>
+  </tr>
+  {% for product in products %}
+  <tr>
+    <td>{{ product.name }}</td>
+    <td>{{ product.sku }}</td>
+    <td>{{ product.category }}</td>
+    <td>${{ product.price }}</td>
+    <td>{{ product.quantity }}</td>
+    <td>
+      <a href="{% url 'products:product_update' product.pk %}">✏️ Edit</a> |
+      <a href="{% url 'products:product_delete' product.pk %}" class="delete-link">🗑️ Delete</a>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}

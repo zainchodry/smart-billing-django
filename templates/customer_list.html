@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% block content %}
+<style>
+  body {
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f8f9fa;
+    margin: 0;
+    padding: 20px;
+  }
+
+  h2 {
+    color: #333;
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  a.add-btn {
+    display: inline-block;
+    background-color: #28a745;
+    color: white;
+    padding: 8px 14px;
+    text-decoration: none;
+    border-radius: 6px;
+    margin-bottom: 15px;
+    font-weight: bold;
+    transition: background 0.3s ease;
+  }
+
+  a.add-btn:hover {
+    background-color: #218838;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  th, td {
+    padding: 12px 15px;
+    text-align: left;
+  }
+
+  th {
+    background-color: #007bff;
+    color: white;
+    font-weight: 600;
+  }
+
+  tr:nth-child(even) {
+    background-color: #f2f2f2;
+  }
+
+  tr:hover {
+    background-color: #e9f5ff;
+  }
+
+  td a {
+    color: #007bff;
+    text-decoration: none;
+    font-weight: 500;
+    margin: 0 5px;
+  }
+
+  td a:hover {
+    text-decoration: underline;
+  }
+
+  .delete-link {
+    color: #dc3545;
+  }
+
+  .delete-link:hover {
+    text-decoration: underline;
+  }
+</style>
+
+<h2>Customer List</h2>
+<a href="{% url 'customers:customer_create' %}" class="add-btn">➕ Add Customer</a>
+
+<table>
+  <tr>
+    <th>Name</th><th>Email</th><th>Phone</th><th>Actions</th>
+  </tr>
+  {% for customer in customers %}
+  <tr>
+    <td>{{ customer.name }}</td>
+    <td>{{ customer.email }}</td>
+    <td>{{ customer.phone }}</td>
+    <td>
+      <a href="{% url 'customers:customer_update' customer.pk %}">✏️ Edit</a> |
+      <a href="{% url 'customers:customer_delete' customer.pk %}" class="delete-link">🗑️ Delete</a>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}

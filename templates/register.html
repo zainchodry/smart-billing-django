@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+  body {
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f0f2f5;
+    margin: 0;
+    padding: 0;
+  }
+
+  .container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 90vh;
+  }
+
+  form {
+    background: #fff;
+    padding: 30px 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 450px;
+  }
+
+  h3 {
+    font-weight: bold;
+    color: #007bff;
+    margin-bottom: 25px;
+  }
+
+  .form-group label {
+    font-weight: 600;
+    display: block;
+    margin-bottom: 6px;
+    color: #495057;
+  }
+
+  .form-group input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #ced4da;
+    border-radius: 6px;
+    font-size: 14px;
+    outline: none;
+    box-sizing: border-box;
+    transition: border 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .form-group input:focus {
+    border-color: #80bdff;
+    box-shadow: 0 0 5px rgba(0, 123, 255, 0.3);
+  }
+
+  .text-danger {
+    font-size: 13px;
+    margin-top: 2px;
+    display: block;
+  }
+
+  .buttons {
+    text-align: center;
+    margin-top: 15px;
+  }
+
+  .buttons button {
+    width: 100%;
+    padding: 12px;
+    font-size: 16px;
+    font-weight: bold;
+    color: white;
+    background-color: #ffc107;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+  }
+
+  .buttons button:hover {
+    background-color: #e0a800;
+  }
+
+  .buttons p {
+    margin-top: 15px;
+    font-size: 14px;
+  }
+
+  .buttons a {
+    color: #17a2b8;
+    text-decoration: none;
+    font-weight: 600;
+    margin-left: 5px;
+  }
+
+  .buttons a:hover {
+    text-decoration: underline;
+  }
+
+  @media (max-width: 576px) {
+    form {
+      padding: 20px 15px;
+    }
+  }
+</style>
+
+<div class="container">
+    <form action="" method="post">
+        <h3 class="text-center">Welcome To The Billing System Register Page</h3>
+        {% csrf_token %}
+        {% for fm in form %}
+        <div class="form-group mb-3">
+            {{ fm.label_tag }}
+            {{ fm }}
+            <small class="text-danger">{{ fm.errors|striptags }}</small>
+        </div>
+        {% endfor %}
+        <div class="buttons">
+            <button type="submit">Register</button>
+            <p>Already Have An Account?
+                <a href="{% url 'login' %}">Login</a>
+            </p>
+        </div>
+    </form>
+</div>
+{% endblock content %}
